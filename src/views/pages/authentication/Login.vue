@@ -78,6 +78,17 @@
         </div>
       </template>
     </wameed-form>
+
+    <warning-modal
+        :hideCancelBtn="true"
+        variant="warning"
+        iconName="warning-icon"
+        :visible="showMockDataWarning"
+        @submitAction="showMockDataWarning = false"
+        :title="mockDataWarningTitle"
+        :subTitle="mockDataWarningMessage"
+        :btnTitle="$t('common.OK')"
+      />
   </div>
 </template>
 
@@ -89,12 +100,14 @@ import { mapActions } from 'vuex';
 import TextInput from '@/components/wameed/WameedTextInput.vue';
 import WameedForm from '@/components/wameed/WameedForm.vue';
 import WameedBtn from '@/components/wameed/WameedBtn.vue';
+import WarningModal from '@/components/wameed/WameedWarningModal.vue'; // Assuming this component exists
 
 export default {
   components: {
     TextInput,
     WameedForm,
     WameedBtn,
+    WarningModal,
   },
   data() {
     return {
@@ -104,12 +117,20 @@ export default {
       sideImg: 'login-bg',
       rememberMe: false,
       passwordType: 'password',
+      // Variables for the warning-modal
+      showMockDataWarning: false, // Changed to false initially
+      mockDataWarningTitle: this.$t('auth.mock_data_warning_title'), // New title for mock data
+      mockDataWarningMessage: this.$t('auth.mock_data_warning_message'), // New message for mock data
     };
   },
   computed: {
     passwordToggleIcon() {
       return this.passwordType === 'password' ? 'eyeon-icon' : 'eyeoff-icon';
     },
+  },
+  mounted() {
+    // Show the warning modal once the component is mounted
+    this.showMockDataWarning = true;
   },
   methods: {
     ...mapActions({ submitLogin: 'submitLogin' }),
