@@ -1,7 +1,7 @@
 <template>
   <ul v-if="getProfileInfo">
     <li class="nav-item d-flex align-items-center company-info">
-      <b-img :src="getProfileInfo.image" class="company-logo mr-4" />
+      <b-img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="company-logo mr-4" />
       <div class="d-flex flex-column">
         <span :title="getProfileInfo.name" class="menu-title text-white text-reg-16">{{
           shortenText(getProfileInfo.name, 10)
