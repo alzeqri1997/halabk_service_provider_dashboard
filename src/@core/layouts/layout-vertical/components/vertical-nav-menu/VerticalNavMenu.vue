@@ -26,11 +26,7 @@
             <b-link class="navbar-brand" to="/">
               <span class="brand-logo">
                 <component v-bind:is="collapseTogglerIconLogo"></component>
-                <!-- <logo-dark></logo-dark> -->
               </span>
-              <!-- <h2 class="brand-text">
-                {{ appName }}
-              </h2> -->
             </b-link>
           </li>
 

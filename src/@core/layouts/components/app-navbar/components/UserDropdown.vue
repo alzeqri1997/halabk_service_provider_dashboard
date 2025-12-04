@@ -6,7 +6,7 @@
     class="dropdown-user"
   >
     <template #button-content>
-      <img :src="getProfileInfo.image" alt="" class="company-logo" />
+      <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="company-logo" />
       <div class="d-sm-flex d-none user-nav">
         <p :title="getProfileInfo.name" class="user-name font-weight-bolder mb-0">
           {{ shortenText(getProfileInfo.name, 10) }}

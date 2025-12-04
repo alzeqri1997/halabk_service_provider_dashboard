@@ -1,6 +1,5 @@
 <template>
   <div v-if="getDashboardContent" class="wameed-dashboard-page-content">
-    <template v-if="getProfileInfo.complete_status === 'active'">
       <expired-subscription
         :end_date="getDashboardContent.end_date"
         :package_type="getDashboardContent.package_type"
@@ -27,11 +26,6 @@
         :feedbacks="reviews"
         show-all
       />
-    </template>
-
-    <rejected-account v-if="getProfileInfo.complete_status === 'rejected'" />
-    <restricted-account v-if="getProfileInfo.complete_status === 'suspended'" />
-    <setup-account v-if="getProfileInfo.complete_status === 'pending'" />
   </div>
 </template>
 
@@ -57,19 +51,6 @@ export default {
   },
   data() {
     return {};
-  },
-  watch: {
-    getProfileInfo(val) {
-      if(val){
-        const [dashboard] = val.restrictions.filter(
-          (item) => item.name === 'dashboard'
-        )
-  
-        if(dashboard.code === '02_07_01'){
-          this.$router.push({name: 'packages'});
-        }
-      }
-    },
   },
   computed: {
     ...mapGetters({

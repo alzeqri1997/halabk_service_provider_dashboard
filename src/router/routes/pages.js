@@ -1,9 +1,7 @@
 import i18n from '@/libs/i18n';
 import middleware from '../middleware/middleware';
-import middlewareAccountState from '../middleware/middlewareAccountState';
-import addPackageRestrictions from '../middleware/addPackageRestrictions';
 
-export default [
+export default [  
   {
     path: 'signup',
     name: 'signup',
@@ -22,7 +20,7 @@ export default [
     component: () =>
       import('@/views/pages/authentication/resendProfileInformation.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
       layout: 'full',
       resource: 'Auth',
       redirectIfLoggedIn: true,
@@ -100,7 +98,7 @@ export default [
     name: 'dashboard',
     component: () => import('@/views/pages/dashboard/dashboard.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
     },
   },
   {
@@ -108,7 +106,7 @@ export default [
     name: 'notification',
     component: () => import('@/views/pages/dashboard/notification.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
     },
   },
   {
@@ -116,7 +114,7 @@ export default [
     name: 'chats',
     component: () => import('@/views/pages/chats/index.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
     },
     props: true,
   },
@@ -134,7 +132,7 @@ export default [
         name: 'packages',
         component: () => import('@/views/pages/packages/index.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -142,7 +140,7 @@ export default [
         name: 'addPackage',
         component: () => import('@/views/pages/packages/AddPackage.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState, addPackageRestrictions],
+          middleware: [middleware],
         },
       },
       {
@@ -150,7 +148,7 @@ export default [
         name: 'package-details',
         component: () => import('@/views/pages/packages/details.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
     ],
@@ -168,7 +166,7 @@ export default [
         name: 'bookings',
         component: () => import('@/views/pages/bookings/index.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -176,7 +174,7 @@ export default [
         name: 'booking-details',
         component: () => import('@/views/pages/bookings/details.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
     ],
@@ -194,7 +192,7 @@ export default [
         name: 'reviews',
         component: () => import('@/views/pages/reviews/index.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
     ],
@@ -204,7 +202,7 @@ export default [
     name: 'financial-operations',
     component: () => import('@/views/pages/financial/index.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
     },
   },
   {
@@ -212,7 +210,7 @@ export default [
     name: 'profits',
     component: () => import('@/views/pages/profits/index.vue'),
     meta: {
-      middleware: [middleware, middlewareAccountState],
+      middleware: [middleware],
     },
   },
   {
@@ -229,7 +227,7 @@ export default [
         name: 'coupons',
         component: () => import('@/views/pages/coupons/index.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -237,7 +235,7 @@ export default [
         name: 'addCoupon',
         component: () => import('@/views/pages/coupons/AddCoupon.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -245,7 +243,7 @@ export default [
         name: 'coupon-details',
         component: () => import('@/views/pages/coupons/details.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
     ],
@@ -263,7 +261,7 @@ export default [
         name: 'settings',
         component: () => import('@/views/pages/settings/settings.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -271,7 +269,7 @@ export default [
         name: 'company-details',
         component: () => import('@/views/pages/settings/company-details/company-details.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
       {
@@ -279,7 +277,7 @@ export default [
         name: 'subscription',
         component: () => import('@/views/pages/settings/subscription/Subscription.vue'),
         meta: {
-          middleware: [middleware, middlewareAccountState],
+          middleware: [middleware],
         },
       },
     ],

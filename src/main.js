@@ -14,6 +14,8 @@ import './global-components';
 
 // 3rd party plugins
 import '@axios';
+// Mock API is initialized in axios.js after Vue.$http is set up
+
 import '@/libs/portal-vue';
 import '@/libs/vue-cookies';
 import '@/libs/clipboard';

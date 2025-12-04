@@ -5,6 +5,7 @@ export default {
       .get(`provider/dashboard`)
       .then((respo) => {
         if (respo.status === 200) {
+          console.log( "[Life:Life]" , respo.data.data);
           commit('setDashboardContent', respo.data.data);
           commit('loadingFinish');
         }

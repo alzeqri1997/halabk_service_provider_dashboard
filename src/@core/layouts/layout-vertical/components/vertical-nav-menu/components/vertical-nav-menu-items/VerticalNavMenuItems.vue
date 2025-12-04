@@ -50,45 +50,11 @@ export default {
       return text.length > length ? text.split('').splice(0, length).join('').concat('', ' ...') : text;
     },
     filteredItems(val) {
-        const [reports] = val.restrictions.filter(
-          item => item.name === 'reports',
-        );
-        const [dashboard] = val.restrictions.filter(
-          item => item.name === 'dashboard',
-        );
-        if (
-          val.complete_status === 'pending'
-          || val.complete_status === 'confirming'
-          || val.complete_status === 'suspended'
-          || val.complete_status === 'rejected'
-        ) {
-          return [this.items[0]];
-        } else if(dashboard.code === '02_07_01' || reports.code === '02_06_01'){
-          const items = this.items.filter(item => {
-            if(item.title === 'financial_operations' || item.title === 'dashboard'){
-              return ;
-            }
-            return item;
-          });
-          return items;
-        } else{
           return this.items;
-        }
     },
   },
   watch: {
     getProfileInfo(val) {
-      if (val && val.complete_status !== 'active') {
-        const rejectRoute = ['dashboard', 'edit-profile'];
-        if (
-          (val.complete_status !== 'rejected'
-            && this.$router.currentRoute.name !== 'dashboard')
-          || (val.complete_status === 'rejected'
-            && !rejectRoute.includes(this.$router.currentRoute.name))
-        ) {
-          this.$router.push('/dashboard');
-        }
-      }
       this.filteredItems(val);
     },
   },

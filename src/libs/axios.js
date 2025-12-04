@@ -54,3 +54,10 @@ Vue.prototype.$http.interceptors.response.use(
     }
   }
 );
+
+// Initialize Mock API if enabled
+if (process.env.VUE_APP_USE_MOCK_API === 'true') {
+  import('@/libs/mockApi').then(({ initMockApi }) => {
+    initMockApi();
+  });
+}
