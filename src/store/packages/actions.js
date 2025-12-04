@@ -9,6 +9,7 @@ export default {
       )
       .then((respo) => {
         if (respo.status === 200) {
+          console.log("[packages data]", respo.data);
           commit('setPackages', respo.data);
           commit('loadingFinish');
         }

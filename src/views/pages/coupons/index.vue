@@ -55,11 +55,11 @@
                 {{ moment(data.item.end_date).format('ll') }}
               </template>
               <template slot="services" slot-scope="{ data }">
-                <span v-if="data.item.services == 1" class="mb-0">
+                <span v-if="data.item.services.length == 1" class="mb-0">
                   {{ $t('common.one_package') }}
                 </span>
                 <span
-                  v-if="data.item.services >= 2 && data.item.services < 11"
+                  v-if="data.item.services.length >= 2 && data.item.services.length < 11"
                   class="mb-0"
                 >
                   {{ data.item.services + ' ' + $t('common.packages') }}

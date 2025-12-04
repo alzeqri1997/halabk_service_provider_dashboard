@@ -1,10 +1,10 @@
 export default {
   setPackages: (state, data) => {
-    state.allPackages = data.data.content;
+    console.log('setPackages', data);
+    state.allPackages = data.data;
     state.totalPackages = {
-      totalItems: data.data.total,
-      totalPages: data.data.last_page,
-      restrictions: data.restrictions,
+      totalItems: data.total,
+      totalPages: data.last_page,
     };
   },
   setPackageDetails: (state, data) => {
