@@ -1,9 +1,10 @@
 export default {
   setReviews: (state, data) => {
-    state.allReviews = data.comments.content;
+    console.log('[mutation] setReviews', data);
+    state.allReviews = data.content;
     state.totalReviews = {
-      totalItems: data.comments.total,
-      totalPages: data.comments.last_page,
+      totalItems: data.total,
+      totalPages: data.last_page,
       rateAverage: data.rate_avg,
       rates: data.rates,
     };

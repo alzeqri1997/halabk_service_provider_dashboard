@@ -63,20 +63,6 @@ export default {
   },
   created() {
     this.$store.dispatch('loadDashboardContent');
-  },
-  mounted() {
-    if(this.getProfileInfo){
-      if(this.getProfileInfo.restrictions){
-        const [dashboard] = this.getProfileInfo.restrictions.filter(
-          (item) => item.name === 'dashboard'
-        )
-        // once the dashboard is loaded, we check
-        // accessing the dashboard whether on not the the provider account has restrictions on
-        if(dashboard.code === '02_07_01'){
-          this.$router.push({name: 'packages'});
-        }
-      }
-    }
-  },
+  }
 };
 </script>

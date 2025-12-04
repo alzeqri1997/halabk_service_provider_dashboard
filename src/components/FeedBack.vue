@@ -77,7 +77,7 @@
           :time="feedback.created_at"
           :rate="feedback.rate"
           :show-images="feedback.showImages"
-          :avatar="feedback.image"
+          :avatar="feedback.avatar"
           :comment="feedback.comment"
           :service="feedback.service"
           :showAll="showAll"
