@@ -318,8 +318,9 @@
                         class="package-contents__badge bg-icon text-reg-12"
                       >
                         {{
-                          $t('packages.added') +
+                          $t('packages.added') + " " +
                           submitData.FAQ.length +
+                          " " +
                           $t('packages.FAQ-added')
                         }}
                       </b-badge>
@@ -921,7 +922,6 @@ export default {
   computed: {
     ...mapGetters({
       getProfileInfo: 'getProfileInfo',
-      getAllPackageDropdown: 'getAllPackageDropdown',
     }),
     dateAttributes() {
       const startDate = this.submitData.journeyStartDate;
@@ -957,6 +957,120 @@ export default {
           },
         },
       ];
+    },
+    getAllPackageDropdown() {
+      // generateAllPackageDropdown
+      return {
+        service_interests: [
+          {
+            id: 1,
+            title: 'سباحة',
+            value: 'swimming',
+          },
+          {
+            id: 2,
+            title: 'كرة القدم',
+            value: 'football',
+          },
+          {
+            id: 3,
+            title: 'كرة السلة',
+            value: 'basketball',
+          },
+          {
+            id: 4,
+            title: 'التنس',
+            value: 'tennis',
+          },
+          {
+            id: 5,
+            title: 'المشي لمسافات طويلة',
+            value: 'hiking',
+          },
+        ],
+          service_types: [
+            {
+              title: "عادي",
+              value: 'normal',
+            },
+            {
+              title: "مميز",
+              value: 'premium',
+            },
+          ],
+        service_destinations: [
+          // generate saudi cities
+          {
+            title: 'الرياض',
+            value: 'riyadh',
+          },
+          {
+            title: 'جدة',
+            value: 'jeddah',
+          },
+          {
+            title: 'مكة المكرمة',
+            value: 'mecca',
+          },
+          {
+            title: 'المدينة المنورة',
+            value: 'medina',
+          },
+          {
+            title: 'الدمام',
+            value: 'dammam',
+          },
+          {
+            title: 'الخبر',
+            value: 'khobar',
+          },
+          {
+            title: 'الظهران',
+            value: 'dhahran',
+          },
+          {
+            title: 'الطائف',
+            value: 'taif',
+          },
+          {
+            title: 'أبها',
+            value: 'abha',
+          },
+          {
+            title: 'بريدة',
+            value: 'buraydah',
+          },
+          {
+            title: 'تبوك',
+            value: 'tabuk',
+          },
+          {
+            title: 'حائل',
+            value: 'ha\'il',
+          },
+          {
+            title: 'جازان',
+            value: 'jizan',
+          },
+          {
+            title: 'نجران',
+            value: 'najran',
+          },
+          {
+            title: 'ينبع',
+            value: 'yanbu',
+          },
+          {
+            title: 'الجبيل',
+            value: 'jubail',
+          },
+          {
+            title: 'الأحساء',
+            value: 'al-ahsa',
+          },
+            
+          ],
+        }
     },
   },
 };

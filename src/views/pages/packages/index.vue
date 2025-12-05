@@ -402,14 +402,9 @@ export default {
         return false;
     },
     checkMaximumPackages() {
-      if (this.getTotalPackages.restrictions === '02_01_00') {
         this.$router.push({
           name: 'addPackage',
         });
-      }
-      if (this.getTotalPackages.restrictions === '02_01_01') {
-        this.showMaximumLimitModal = true;
-      }
     },
   },
 };
