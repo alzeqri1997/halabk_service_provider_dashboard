@@ -17,7 +17,7 @@
       <!-- <locale /> -->
       <language-switch/>
       <search-bar />
-      <messages />
+      <!-- <messages /> -->
       <notification-dropdown />
       <user-dropdown />
     </b-navbar-nav>

@@ -29,12 +29,12 @@ export default [
     tagVariant: 'status-up-warning',
     route: 'profits',
   },
-  {
-    title: 'chats',
-    icon: 'messages-icon',
-    tagVariant: 'light-warning',
-    route: 'chats',
-  },
+  // {
+  //   title: 'chats',
+  //   icon: 'messages-icon',
+  //   tagVariant: 'light-warning',
+  //   route: 'chats',
+  // },
   {
     title: 'coupons',
     icon: 'ticket-discount-icon',

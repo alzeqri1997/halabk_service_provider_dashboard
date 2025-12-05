@@ -150,7 +150,31 @@ export default {
     ];
     /* eslint-disable global-require */
 
-    const systemNotifications = [
+
+    const perfectScrollbarSettings = {
+      maxScrollbarLength: 60,
+      wheelPropagation: false,
+    };
+
+    return {
+      notifications,
+      perfectScrollbarSettings,
+    };
+  },
+  methods: {
+    ...mapActions({
+      loadAllNotifications: 'loadAllNotifications',
+    }),
+    getNotifications() {
+      this.$router.push({ name: 'notification' });
+    },
+    formattedDate(date) {
+      return this.moment().diff(this.moment(date), 'days') >= 7
+        ? this.moment(date).format('YYYY-MM-DD')
+        : this.moment(date).fromNow(true);
+    },
+    newNotifications() {
+      const systemNotifications = [
       {
         title: 'هذا النص هو مثال',
         message:
@@ -174,35 +198,9 @@ export default {
         isSeen: true,
         time: 'منذ 5 دقائق',
       },
-    ];
+      ];
 
-    const perfectScrollbarSettings = {
-      maxScrollbarLength: 60,
-      wheelPropagation: false,
-    };
-
-    return {
-      notifications,
-      systemNotifications,
-      perfectScrollbarSettings,
-    };
-  },
-  methods: {
-    ...mapActions({
-      loadAllNotifications: 'loadAllNotifications',
-    }),
-    getNotifications() {
-      this.$router.push({ name: 'notification' });
-    },
-    formattedDate(date) {
-      return this.moment().diff(this.moment(date), 'days') >= 7
-        ? this.moment(date).format('YYYY-MM-DD')
-        : this.moment(date).fromNow(true);
-    },
-    newNotifications() {
-      return this.getAllNotifications.filter(
-        notification => notification.is_read === 0,
-      );
+    return systemNotifications;
     },
   },
   created() {

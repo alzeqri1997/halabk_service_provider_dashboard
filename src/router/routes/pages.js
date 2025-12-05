@@ -109,15 +109,15 @@ export default [
       middleware: [middleware],
     },
   },
-  {
-    path: 'chats',
-    name: 'chats',
-    component: () => import('@/views/pages/chats/index.vue'),
-    meta: {
-      middleware: [middleware],
-    },
-    props: true,
-  },
+  // {
+  //   path: 'chats',
+  //   name: 'chats',
+  //   component: () => import('@/views/pages/chats/index.vue'),
+  //   meta: {
+  //     middleware: [middleware],
+  //   },
+  //   props: true,
+  // },
   {
     path: 'packages',
     component: {
