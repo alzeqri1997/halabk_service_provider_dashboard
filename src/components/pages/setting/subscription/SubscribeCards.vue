@@ -92,14 +92,14 @@
           variant="no-color"
           classes="border-main text-main border rounded-12 w-100"
           :title="$t('subscription.card_selection')"
-          @submitAction="ChangeSubscription(card.id)"
+          @submitAction=""
         ></wameed-btn>
         <wameed-btn
           v-else
           variant="main"
           classes=" text-white border rounded-12 w-100 border-main"
           :title="$t('subscription.card_selection')"
-          @submitAction="ChangeSubscription(card.id)"
+          @submitAction=""
         ></wameed-btn>
 
         <a

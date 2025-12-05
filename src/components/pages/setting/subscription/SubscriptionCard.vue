@@ -86,54 +86,6 @@
             </div>
           </template>
         </div>
-        <wameed-btn
-          v-if="index !== 1"
-          :variant="
-            id === card.id && checkPeriod() && !isExpired
-              ? 'secondary'
-              : 'no-color'
-          "
-          :classes="`${
-            id === card.id && checkPeriod() && !isExpired
-              ? 'border-secondary text-white'
-              : ' border-main text-main'
-          } border rounded-12 w-100`"
-          :title="
-            id === card.id && checkPeriod()
-              ? renewalPackage()
-              : checkPackageLevel(card.month_price)
-          "
-          @submitAction="
-            ChangeSubscription(card.id, card.month_price, card.year_price)
-          "
-        ></wameed-btn>
-        <wameed-btn
-          v-else
-          :variant="
-            id === card.id && checkPeriod() && !isExpired ? 'secondary' : 'main'
-          "
-          :classes="`${
-            id === card.id && checkPeriod() && !isExpired ? 'border-secondary' : ' border-main'
-          } text-white border rounded-12 w-100`"
-          :title="
-            id === card.id && checkPeriod()
-              ? renewalPackage()
-              : checkPackageLevel(card.month_price)
-          "
-          @submitAction="
-            ChangeSubscription(card.id, card.month_price, card.year_price)
-          "
-        ></wameed-btn>
-
-        <a
-          class="
-            show-more
-            text-font-secondary text-center text text-reg-16
-            d-none
-          "
-        >
-          {{ $t('common.view_all') }}
-        </a>
       </div>
     </div>
   </div>

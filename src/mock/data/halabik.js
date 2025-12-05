@@ -1,33 +1,56 @@
 // Mock Data - Halabik (Reference Data)
-export const mockSubscriptionPlans = [
-  {
-    id: 1,
-    name: 'الباقة الأساسية',
-    name_en: 'Basic Plan',
-    price: 99,
-    duration_months: 1,
-    services_limit: 5,
-    features: ['5 خدمات', 'دعم بريد إلكتروني', 'تقارير أساسية'],
-  },
-  {
-    id: 2,
-    name: 'الباقة المتقدمة',
-    name_en: 'Pro Plan',
-    price: 199,
-    duration_months: 1,
-    services_limit: 20,
-    features: ['20 خدمة', 'دعم أولوية', 'تقارير متقدمة', 'كوبونات'],
-  },
-  {
-    id: 3,
-    name: 'الباقة المميزة',
-    name_en: 'Premium Plan',
-    price: 299,
-    duration_months: 1,
-    services_limit: 50,
-    features: ['50 خدمة', 'دعم 24/7', 'تقارير شاملة', 'كوبونات غير محدودة', 'ظهور مميز'],
-  },
-];
+export const mockSubscriptionPlans = {
+  content: [
+    {
+      id: 1,
+      name: 'باقة الأفراد',
+      name_en: 'Individual Plan',
+      month_price: 99,
+      year_price: 999,
+      desc: 'مناسبة للأفراد الذين يبدأون عملهم',
+      recommended: 0,
+      feature_details: [
+        { value: 1, feature: { type: 2, title: '5 خدمات' } },
+        { value: 1, feature: { type: 2, title: 'دعم بريد إلكتروني' } },
+        { value: 1, feature: { type: 2, title: 'تقارير أساسية' } },
+        { value: 0, feature: { type: 2, title: 'دعم أولوية' } },
+        { value: 0, feature: { type: 2, title: 'كوبونات غير محدودة' } },
+      ],
+    },
+    {
+      id: 2,
+      name: 'الباقة المتوازنة',
+      name_en: 'Balanced Plan',
+      month_price: 199,
+      year_price: 1999,
+      desc: 'مثالية للأعمال المتنامية',
+      recommended: 1,
+      feature_details: [
+        { value: 1, feature: { type: 2, title: '20 خدمة' } },
+        { value: 1, feature: { type: 2, title: 'دعم بريد إلكتروني' } },
+        { value: 1, feature: { type: 2, title: 'تقارير متقدمة' } },
+        { value: 1, feature: { type: 2, title: 'دعم أولوية' } },
+        { value: 0, feature: { type: 2, title: 'كوبونات غير محدودة' } },
+      ],
+    },
+    {
+      id: 3,
+      name: 'الباقة المميزة',
+      name_en: 'Premium Plan',
+      month_price: 299,
+      year_price: 2999,
+      desc: 'للشركات الكبيرة التي تحتاج إلى أقصى قدر من القوة',
+      recommended: 0,
+      feature_details: [
+        { value: 1, feature: { type: 2, title: '50 خدمة' } },
+        { value: 1, feature: { type: 2, title: 'دعم 24/7' } },
+        { value: 1, feature: { type: 2, title: 'تقارير شاملة' } },
+        { value: 1, feature: { type: 2, title: 'دعم أولوية' } },
+        { value: 1, feature: { type: 2, title: 'كوبونات غير محدودة' } },
+      ],
+    },
+  ],
+};
 
 export const mockInterests = [
   { id: 1, name: 'تصوير', name_en: 'Photography' },
@@ -105,13 +128,15 @@ export const mockNotifications = [
 
 export const mockSubscriptionDetails = {
   id: 1,
-  plan: mockSubscriptionPlans[2],
+  plan: mockSubscriptionPlans.content[2],
   status: 'active',
   start_date: '2024-06-15',
   end_date: '2025-06-15',
   auto_renew: true,
   services_used: 12,
   services_limit: 50,
+  package_type: 'Premium',
+  period: 3,
 };
 
 export const getNotifications = (perPage = 10) => {
